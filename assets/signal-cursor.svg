@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
+  <defs>
+    <path id="frame" d="M3 11V7L7 3H11 M21 3H25L29 7V11 M29 21V25L25 29H21 M11 29H7L3 25V21"/>
+  </defs>
+  <g fill="none" stroke-linejoin="round">
+    <use href="#frame" stroke="#071419" stroke-width="5"/>
+    <use href="#frame" stroke="#a6fff3" stroke-width="2"/>
+  </g>
+  <path d="M16 11L21 16L16 21L11 16Z" fill="#ff7849" stroke="#071419" stroke-width="2"/>
+  <circle cx="16" cy="16" r="1.4" fill="white"/>
+</svg>

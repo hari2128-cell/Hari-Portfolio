@@ -1,0 +1,155 @@
+#audio{height:38px;width:34px;justify-content:center;flex:none}
+#audio[aria-pressed=true]{color:var(--ice)}
+#audio[aria-pressed=true] .silent,#audio[aria-pressed=false] .audible{display:none}
+@media(max-width:380px){
+    header .contact .icon{display:none}
+    header{padding-inline:3%;gap:3px}
+}
+.stage .ready .simulation{display:block;position:absolute;inset:10% auto auto 50%;transform:translateX(-50%);width:min(80%,375px);opacity:.68}
+.ready .simulation svg{display:block}
+#lab[data-index="0"] .simulation,#lab[data-index="7"] .simulation{display:none}
+/* Highway, foreground lane and checkpoint signage */
+.coast{background:#081826;overflow:hidden}
+.coast>div{position:absolute;inset:-1%;opacity:0;transition:opacity .65s;transform:scale(1.03)}
+.coast .current{opacity:1}
+.coupe{left:0}
+.rail:after,.lane{background-image:repeating-linear-gradient(90deg,var(--roadlight) 0 7px,transparent 7px 180px)}
+.lane{background-image:repeating-linear-gradient(90deg,var(--roadlight) 0 105px,transparent 105px 240px)}
+.asphalt:after{content:'';position:absolute;inset:0;background:linear-gradient(var(--roadlight),transparent 38%);opacity:.25}
+.drive:is([data-region="3"],[data-region="7"],[data-region="10"]) .rail{box-shadow:0 0 15px var(--roadlight);border-block:3px solid var(--roadlight)}
+.drive:is([data-region="2"],[data-region="4"],[data-region="9"]) .rail{height:16px;background:#383332;border-top:5px solid #866d57}
+.drive:before{background:linear-gradient(#02101bd9,transparent)}
+.report{top:5%;width:fit-content;max-width:88%;padding:18px 26px;border-left:4px solid var(--roadlight);background:#05141de6;box-shadow:inset 0 0 0 1px #bcefff45}
+#events h3,.report h2{margin:8px 0;font-size:44px}
+#events strong,#checkpoint{color:var(--roadlight)}
+.champion .report{text-align:center;margin:auto;background:none;border:none;box-shadow:none}
+.champion:before{bottom:22%;background:linear-gradient(#010713ef,#181523aa,transparent)}
+#finish .icon{fill:#e69823;stroke:#fff4b6}
+#finish h2{color:#fff3c7}
+.drive .console{z-index:3}
+@media(max-width:760px){
+    .report{padding:12px 14px}
+    #events h3,.report h2,#finish h2{font-size:28px}
+    #events strong{font-size:14px}
+    #checkpoint{font-size:11px}
+}
+@media(max-height:520px){
+    .drive{height:max(320px,calc(100svh - 60px));--console:54px;--surface:96px}
+    .drive .coupe{width:180px;bottom:calc(var(--surface) - 20px)}
+    .lane{top:32px}
+    .report{top:2%;padding:6px 12px}
+    #events h3,.report h2,#finish h2{font-size:22px;margin:2px 0}
+    .report p,#events p,#events strong{font-size:12px;margin:0}
+    #finish .icon{height:45px;margin-top:0}
+    .console{display:flex;padding:2px 3%;gap:8px}
+    .console .primary{width:128px;height:38px;min-width:0;font-size:12px;padding:0}
+    .transport button{width:32px;height:36px}
+    #route button:after{width:5px;height:5px}
+}
+
+/* Field projects */
+#work{background:#060f14;color:white;padding-bottom:0}
+#work small{color:var(--ice)}
+.project{--tone:#6ef6ea;--shade:#103940;position:relative;isolation:isolate;min-height:76svh;padding-block:70px}
+.project:nth-child(2){--tone:#8affa9;--shade:#0b4140}
+.project:nth-child(3){--tone:#ffbd75;--shade:#392747}
+.project:nth-child(4){--tone:#ff997e;--shade:#173d44}
+.project:before{content:'';position:absolute;inset:0 calc(-1 * var(--gutter));z-index:-1;background:linear-gradient(100deg,var(--shade),#060f14)}
+.project:nth-child(even):before{background:linear-gradient(270deg,var(--shade),#060f14)}
+#work .work-number,.work-tech{color:var(--tone)}
+.work-tech span{border-color:var(--tone)}
+.project p{color:#d2e0e6}
+.scene{box-shadow:0 22px 48px #01080a66;border-bottom:2px solid var(--tone)}
+.scene span{position:absolute;bottom:0;left:0;color:var(--tone);background:#051014ed;font:var(--mono);padding:9px 16px;text-transform:uppercase}
+.scene span:not(:first-of-type){opacity:0}
+@media(prefers-reduced-motion:no-preference){
+    .project.visible .scene span{animation:phase 7.2s infinite both}
+    .project.visible .scene span:nth-child(2){animation-delay:2.4s}
+    .project.visible .scene span:nth-child(3){animation-delay:4.8s}
+    #events article{animation:sign .45s cubic-bezier(.12,.65,.3,1)}
+    .champion .coast{animation:impact .46s ease-out}
+}
+@keyframes sign{from{clip-path:inset(0 100% 0 0);transform:translateX(30px)}to{clip-path:inset(0)}}
+@keyframes impact{25%{translate:4px -4px}55%{translate:-3px 2px}80%{translate:1px -1px}}
+@keyframes phase{0%,33%,100%{opacity:0;translate:0 6px}4%,30%{opacity:1;translate:0}}
+/* Holographic workbench */
+#lab,#arsenal{background-color:#06151c;background-image:linear-gradient(#78eada09 1px,transparent 1px),linear-gradient(90deg,#78eada09 1px,transparent 1px);background-size:40px 40px}
+#arsenal{background-color:#100f20}
+.stage .showcase{grid-template-columns:1.35fr 1fr}
+#lab figure,.schematic{height:clamp(400px,62svh,620px);width:100%;position:relative}
+#lab figcaption{position:absolute;bottom:0}
+figure canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.ready :is(#device,.simulation,svg){display:none}
+.schematic.ready{display:block}
+.monogram{position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);font:700 20px monospace;letter-spacing:0;color:#ffde9e;text-shadow:0 0 10px #ffac56}
+.schematic:not(.ready) .monogram{display:none}
+#lab figure.ready:after{content:'';position:absolute;inset:0 0 48px;background:repeating-linear-gradient(transparent 0 3px,#54ffec0a 3px 4px);pointer-events:none}
+.choices button[aria-pressed=true]{color:#ff9b63}
+#arsenal .readout span{padding:4px 0;border-bottom:1px solid #76efe368}
+.stage{padding-block:64px}
+.stage .readout{min-height:162px}
+/* Identity and academic ascent */
+#engineer{background:linear-gradient(120deg,#060e14 35%,#133845)}
+#engineer .grid{align-items:center}
+.portrait{clip-path:polygon(0 0,90% 0,100% 10%,100% 100%,10% 100%,0 90%)}
+.portrait span{position:absolute;bottom:0;left:0;right:0;padding:80px 10% 26px;background:linear-gradient(transparent,#001018);text-transform:uppercase;font:46px var(--display);z-index:2}
+#engineer img{max-height:540px}
+.stats{gap:18px;border-top:1px solid #6ef6ea66;padding-top:22px}
+.stats b{font-variant-numeric:tabular-nums}
+#education{isolation:isolate;overflow:hidden;background:#0a1419}
+.campus{position:absolute;inset:-3%;background:linear-gradient(95deg,#030d16f5 15%,#06131baf 65%,#06131b70),url(assets/images/chapters.webp) 100% 100%/200% 300%;z-index:-1}
+.edu-entry{padding:26px 20px;background:#051219c9;margin-top:14px;grid-template-columns:18% 1fr 26%;border-left:3px solid var(--accent)}
+.edu-entry:nth-of-type(3){margin-left:4%}
+.edu-entry:nth-of-type(4){margin-left:8%}
+.edu-score{font-weight:bold;font-size:20px;font-variant-numeric:tabular-nums}
+.edu-entry .edu-year{color:#ffb88d}
+/* Community short films */
+#beyond{isolation:isolate;overflow:hidden;display:flex;flex-direction:column;min-height:clamp(640px,calc(100svh - 70px),1060px);background:#04090e}
+#beyond .showcase{display:flex;flex-direction:column-reverse;position:static;margin-top:auto;gap:28px}
+#beyond .story{position:absolute;inset:-3%;height:106%;width:106%;align-self:stretch;z-index:-2;background:url(assets/images/chapters.webp) 0 0/200% 300%;overflow:hidden}
+#beyond:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#010912fa 2%,#000711ad 27%,transparent 62%,#020c17b8),linear-gradient(90deg,#01091380,transparent 70%)}
+#beyond .choices{width:100%;display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+#beyond .choices button{font-size:15px;align-items:baseline;position:relative}
+#beyond .choices button[aria-pressed=true]:after{display:none}
+#beyond .choices button[aria-pressed=true]:before{content:'';position:absolute;top:-2px;left:0;width:100%;height:3px;background:var(--accent);transform-origin:left}
+#beyond .readout{min-height:148px;text-shadow:0 2px 12px black}
+#beyond h3{font:60px/1.1 var(--display);text-transform:uppercase}
+#beyond p{color:white;font-size:19px}
+#beyond p+p{color:#ffdb9c}
+.story i{display:block;position:absolute;inset:0;background:inherit}
+#beyond[data-index="3"] .story i:after{content:'';position:absolute;inset:0;background:radial-gradient(1.6px 1.6px at 30% 28%,#fff6bc,transparent),radial-gradient(2px 2px at 70% 73%,#ffb440,transparent);background-size:98px 92px,164px 185px}
+@media(prefers-reduced-motion:no-preference){
+    .visible .story i{animation:camera 8s ease-out both}
+    #beyond.visible .story i:after{animation:dust 7s linear infinite}
+    #beyond.visible .choices button[aria-pressed=true]:before{animation:charge 7s linear}
+    #education:has(.visible) .campus{animation:rise 10s ease-out both}
+}
+@keyframes rise{from{transform:scale(1.1) translateY(4%)}}
+@keyframes camera{from{filter:brightness(.25);transform:scale(1.03)}12%{filter:brightness(1)}to{transform:scale(1.14) translateX(-1%)}}
+@keyframes dust{to{background-position:98px -184px,164px -185px}}
+/* Closing poster */
+#epilogue{background:#00141a;isolation:isolate}
+.midnight{position:absolute;bottom:0;right:0;width:100%;height:100%;background:url(assets/images/night.webp) center bottom/100% 100%;z-index:-3;translate:calc(var(--px,0)*4px) 0;transition:translate .65s}
+.midnight canvas{width:100%;height:100%}
+@media(max-width:1120px){nav{gap:16px}.brand{font-size:0}.tour-bar span{display:none}}
+@media(max-width:760px){
+    .project{padding-block:38px;min-height:0}
+    .stage .showcase{grid-template-columns:1fr}
+    #lab figure,.schematic{height:340px}
+    .portrait span{font-size:32px}
+    .edu-entry{grid-template-columns:1fr;padding:16px;gap:6px}
+    .edu-entry .edu-score{font-size:17px}
+    #beyond .story{inset:0 auto auto 50%;margin-left:0;transform:translateX(-50%);width:max(106%,79svh);height:62%}
+    #beyond:before{background:linear-gradient(#000b,transparent 25%,#04090e00 37%,#04090e 62%)}
+    #beyond .choices{gap:6px}
+    #beyond .choices button{font-size:0}
+    #beyond h3{font-size:36px}
+    #beyond p{font-size:16px}
+    #beyond{padding-block:38px}
+    .midnight{width:940px;height:530px;right:calc(26% - 218px)}
+    #epilogue:before{background:linear-gradient(#00141a 32%,transparent 64%)}
+}
+@media(max-width:370px){
+    #beyond h3{font-size:30px}
+    #lab figure,.schematic{height:280px}
+}

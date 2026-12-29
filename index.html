@@ -1,448 +1,259 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
-    <meta name="theme-color" content="#060504">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="format-detection" content="telephone=yes">
-    <title>Hari Sakthivel | The Engineer's Odyssey</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@200;300;400;500;600&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071419">
+<title>Hari Sakthivel | Electronics &amp; Communication Engineering</title>
+<meta name="description" content="Hari Sakthivel's engineering portfolio. Embedded systems, satellite data and AI projects from Chennai, India.">
+<link rel="icon" href="assets/hs.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Hari Sakthivel | Embedded Engineer">
+<meta property="og:description" content="Explore my engineering projects, lab work and hackathon journey from Chennai, India.">
+<meta property="og:image" content="https://hari2128-cell.github.io/Hari-Portfolio/assets/images/plate.webp">
+<meta property="og:image:alt" content="Hari Sakthivel overlooking Chennai at sunset">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="cinema.css">
+<link rel="stylesheet" href="experience.css">
+<script defer src="app.js"></script>
+<script defer src="cinema.js"></script>
+<script defer src="experience.js"></script>
+<link rel="stylesheet" href="worlds.css">
+<script defer src="assets/three.min.js"></script>
+<script defer src="worlds.js"></script>
+<link rel="stylesheet" href="exhibit.css">
+<script defer src="highway.js"></script>
 </head>
 <body>
-    <div id="cursor-dot"></div>
-    <div id="cursor-ring"></div>
-    <canvas id="cursor-trail"></canvas>
-    <div id="cursor-rune">◈</div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="ic-play" viewBox="0 0 24 24"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" /></symbol>
+<symbol id="ic-pause" viewBox="0 0 24 24"><rect x="14" y="3" width="5" height="18" rx="1" />
+  <rect x="5" y="3" width="5" height="18" rx="1" /></symbol>
+<symbol id="ic-menu" viewBox="0 0 24 24"><path d="M4 5h16" />
+  <path d="M4 12h16" />
+  <path d="M4 19h16" /></symbol>
+<symbol id="ic-x" viewBox="0 0 24 24"><path d="M18 6 6 18" />
+  <path d="m6 6 12 12" /></symbol>
+<symbol id="ic-arrow-up-right" viewBox="0 0 24 24"><path d="M7 7h10v10" />
+  <path d="M7 17 17 7" /></symbol>
+<symbol id="ic-arrow-down" viewBox="0 0 24 24"><path d="M12 5v14" />
+  <path d="m19 12-7 7-7-7" /></symbol>
+<symbol id="ic-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7" />
+  <path d="M19 12H5" /></symbol>
+<symbol id="ic-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" /></symbol>
+<symbol id="ic-rotate-ccw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+  <path d="M3 3v5h5" /></symbol>
+<symbol id="ic-trophy" viewBox="0 0 24 24"><path d="M10 14.66V17a1 1 0 0 1-1 1 2 2 0 0 0-2 2v2" />
+  <path d="M14 14.66V17a1 1 0 0 0 1 1 2 2 0 0 1 2 2v2" />
+  <path d="M17.916 10H19.5A2.5 2.5 0 0 0 22 7.5V5a1 1 0 0 0-1-1h-3" />
+  <path d="M4 22h16" />
+  <path d="M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z" />
+  <path d="M6.084 10H4.5A2.5 2.5 0 0 1 2 7.5V5a1 1 0 0 1 1-1h3" /></symbol>
+<symbol id="ic-map-pin" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+  <circle cx="12" cy="10" r="3" /></symbol>
+<symbol id="ic-mail" viewBox="0 0 24 24"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" />
+  <rect x="2" y="4" width="20" height="16" rx="2" /></symbol>
+<symbol id="ic-arrow-up" viewBox="0 0 24 24"><path d="m5 12 7-7 7 7" />
+  <path d="M12 19V5" /></symbol>
+</svg>
+<header>
+<a class="brand" href="#hero"><b>HS</b> Signal Run</a>
+<nav id="links">
+<a href="#hero">Home</a><a href="#journey">Journey</a><a href="#work">Projects</a><a href="#lab">Lab</a><a href="#engineer">About</a><a href="#arsenal">Skills</a><a href="#education">Education</a><a href="#beyond">Community</a>
+</nav>
+<a class="contact" href="#epilogue">Get in touch <svg class="icon" aria-hidden="true"><use href="#ic-arrow-up-right"/></svg></a>
+<div class="tour-bar" hidden><span></span><button id="endTour"><svg class="icon" aria-hidden="true"><use href="#ic-x"/></svg> End tour</button></div>
+<button id="menu" aria-expanded="false" aria-controls="links" aria-label="Navigation menu"><svg class="icon" aria-hidden="true"><use href="#ic-menu"/></svg><svg class="icon" aria-hidden="true"><use href="#ic-x"/></svg></button>
+<button id="quiet" title="Pause animations" aria-label="Pause animations"><svg class="icon" aria-hidden="true"><use href="#ic-pause"/></svg></button>
+<button id="audio" aria-label="Enable sound effects" aria-pressed="false" title="Enable sound effects">
+<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path class="silent" d="m16 9 6 6m0-6-6 6"/><path class="audible" d="M15 9a5 5 0 0 1 0 6m3-10a10 10 0 0 1 0 14"/></svg>
+</button>
+<div id="meter"></div>
+</header>
+<main>
+<section id="hero">
+<div class="poster">
+<div class="art"><img fetchpriority="high" width="1672" height="941" src="assets/images/plate.webp" alt="Illustrated portrait of Hari Sakthivel overlooking Chennai at sunset">
+<canvas id="wind" width="1672" height="941" aria-hidden="true"></canvas></div>
+</div>
+<div class="intro">
+<small>Electronics &amp; Communication</small>
+<h1>Hari<br><em>Sakthivel</em></h1>
+<p>I'm an Embedded Engineer who brings hardware and software together to build intelligent, connected systems.</p>
+<div class="actions">
+<button class="primary" id="tour"><svg class="icon" aria-hidden="true"><use href="#ic-play"/></svg> Play Experience</button>
+<a id="launch" href="#journey"><svg class="icon" aria-hidden="true"><use href="#ic-arrow-down"/></svg> Start Journey</a>
 
-    <div class="cinematic-bars cinematic-bars-top"></div>
-    <div class="cinematic-bars cinematic-bars-bottom"></div>
-    <div class="scanline-overlay"></div>
-    <div class="vignette-overlay"></div>
+</div>
+</div>
+<div class="coordinates"><svg class="icon" aria-hidden="true"><use href="#ic-map-pin"/></svg> Chennai, India <i></i> 13.08° N &nbsp; 80.27° E</div>
+</section>
+<section id="journey">
+<div class="drive">
+<div class="coast" aria-hidden="true"></div>
+<div class="deck"><div class="rail"></div><div class="asphalt"></div><div class="lane"></div></div>
+<div class="coupe"><img src="assets/images/coupe.webp" width="2172" height="704" alt="Orange sports coupe"><i></i><i></i></div>
+<div class="weather" aria-hidden="true"></div><div class="lights" aria-hidden="true"></div><div class="report">
+<small id="checkpoint">02 / Journey</small>
+<div id="approach" hidden><h3></h3><strong></strong></div>
+<div id="opening"><h2>The journey</h2><p>From my first hackathon to the StartupTN circuit.</p></div>
+<div id="events" aria-live="polite" aria-atomic="true">
+<article hidden><small>01 / 2025</small><h3>Smart India Hackathon</h3><strong>Round 2 Qualifier</strong><p>My first hackathon at India's largest student innovation competition</p></article>
+<article hidden><small>02 / 2025</small><h3>Mumbai Hackathon</h3><strong>Finalist</strong><p>Competed among top national teams in Mumbai</p></article>
+<article hidden><small>03 / 2026</small><h3>Pragyan Hackathon</h3><strong>Participant</strong><p>NIT Trichy's premier hackathon experience</p></article>
+<article hidden><small>04 / 2026</small><h3>RIFT Hackathon</h3><strong>Participant</strong><p>Pushed boundaries in rapid innovation</p></article>
+<article hidden><small>05 / 2026</small><h3>NSS Best Volunteer Award</h3><strong>Recognition</strong><p>Honored for outstanding community service contributions</p></article>
+<article hidden><small>06 / 2026</small><h3>Schneider Electric Challenge</h3><strong>Participant</strong><p>Industry-level engineering problem solving</p></article>
+<article hidden><small>07 / 2026</small><h3>Mechovate</h3><strong>Participant</strong><p>Mechanical & electronics innovation showcase</p></article>
+<article hidden><small>08 / 2026</small><h3>KI Hacks</h3><strong>Participant</strong><p>Creative problem-solving marathon</p></article>
+<article hidden><small>09 / 2026</small><h3>SDG Hackathon</h3><strong>Finalist</strong><p>Sustainable Development Goals focused innovation</p></article>
+<article hidden><small>10 / 2026</small><h3>Tenkasi Hackathon</h3><strong>Runner Up</strong><p>Secured podium finish among fierce competition</p></article>
+<article hidden><small>11 / 2026</small><h3>CreateX Hackathon</h3><strong>Special Mention</strong><p>Recognized among national-level teams for innovation</p></article>
+<article hidden><small>12 / 2025-2026</small><h3>StartupTN Hackathons</h3><strong>Multiple Editions</strong><p>Consistent participation across StartupTN initiatives</p></article>
 
-    <div class="loading-screen" id="loadingScreen">
-        <div class="loading-bg"></div>
-        <div class="loading-content">
-            <div class="loading-runestone"><div class="runestone-glow"></div><span>H</span></div>
-            <div class="loading-title">HARI SAKTHIVEL</div>
-            <div class="loading-subtitle">THE ENGINEER'S ODYSSEY</div>
-            <div class="loading-progress-container">
-                <div class="loading-progress-bar" id="loadingBar"></div>
-                <div class="loading-percentage" id="loadingPercent">0%</div>
-            </div>
-            <div class="loading-tagline">INITIALIZING</div>
-        </div>
-    </div>
+</div>
+<div id="finish" hidden><svg class="icon" aria-hidden="true"><use href="#ic-trophy"/></svg><h2>The Odyssey Continues</h2><p>More challenges. More innovation. More impact.</p></div>
+</div>
+<canvas id="fireworks" aria-hidden="true"></canvas>
+<div class="console">
+<button class="primary" id="start"><svg class="icon" aria-hidden="true"><use href="#ic-play"/></svg><span>Start Journey</span></button>
+<button id="quick" aria-pressed="false" title="Quick Drive: 36 seconds">Quick Drive</button>
+<div id="route" aria-label="Milestones"></div>
+<div class="transport">
+<button id="prev" title="Previous milestone" aria-label="Previous milestone" disabled><svg class="icon" aria-hidden="true"><use href="#ic-arrow-left"/></svg></button>
+<button id="next" title="Next milestone" aria-label="Next milestone"><svg class="icon" aria-hidden="true"><use href="#ic-arrow-right"/></svg></button>
+</div>
+</div>
+</div>
+</section>
+<section id="work">
+<small>03 / Field projects</small><h2>Selected work</h2>
+<div class="projectList">
+<div class="project">
+    <div class="scene"></div>
+    <div class="work-number">PROJECT 01</div>
+    <h3 class="work-title">DOC_GUARD</h3>
+    <p class="work-desc">A document automation system designed to rewrite engineering documents by interpreting specification files and visual inputs using a CV-NLP pipeline combined with a rule-engine.</p>
+    <p class="work-desc-secondary">Reduces manual effort in document-heavy workflows with audit-traceable, consistent outputs.</p>
+    <div class="work-tech"><span>Python</span><span>Computer Vision</span><span>NLP</span><span>Rule Engine</span></div>
+</div>
+<div class="project">
+    <div class="scene"></div>
+    <div class="work-number">PROJECT 02</div>
+    <h3 class="work-title">NEERAV</h3>
+    <p class="work-desc">A water-resource monitoring system designed to estimate water spread and storage volume using satellite imagery and elevation data.</p>
+    <p class="work-desc-secondary">Combines optical, radar and terrain datasets to generate district-wise analytics for sustainable water management.</p>
+    <div class="work-tech"><span>Python</span><span>Sentinel Data</span><span>NDWI</span><span>DEM</span><span>QGIS</span></div>
+</div>
+<div class="project">
+    <div class="scene"></div>
+    <div class="work-number">PROJECT 03</div>
+    <h3 class="work-title">UZHAV</h3>
+    <p class="work-desc">A decision-support platform developed for farmers to reduce losses from floods and extreme weather events.</p>
+    <p class="work-desc-secondary">Integrates weather forecasts, dam-release data, land records and satellite validation for actionable risk guidance.</p>
+    <div class="work-tech"><span>Python</span><span>Weather API</span><span>Satellite</span><span>GIS</span></div>
+</div>
+<div class="project">
+    <div class="scene"></div>
+    <div class="work-number">PROJECT 04</div>
+    <h3 class="work-title">CUREVOX</h3>
+    <p class="work-desc">A tele-health platform developed to connect patients with doctors remotely with real-time symptom tracking and video consultation.</p>
+    <p class="work-desc-secondary">Built to improve healthcare access for rural and underserved communities lacking convenient medical facilities.</p>
+    <div class="work-tech"><span>Python</span><span>AI/ML</span><span>Video API</span><span>Health Analytics</span></div>
+</div>
+</div>
+</section>
+<section id="lab" class="stage">
+<small>04 / Prototypes</small><h2>Engineering lab</h2>
+<div class="showcase">
+<div class="lab-view">
+<div class="lab-slide">
+<div class="lab-face">
+<div class="lab-label"><span id="serial"></span><span>Prototype</span></div>
+<figure><div id="device" aria-hidden="true"></div><div class="simulation" aria-hidden="true"></div></figure>
+<div class="readout"><div><h3>LoRa Disaster Network</h3><p>Long-range communication using LoRa, GPS & sensors for disaster coordination.</p><div class="tags">LoRa / GPS / Arduino</div></div>
+<div hidden><h3>Magnetic Leakage Detector</h3><p>Detects stray magnetic fields using Hall-effect sensors with energy harvesting.</p><div class="tags">Hall-Effect / Analog / Energy Harvest</div></div>
+<div hidden><h3>Through-Wall Detection</h3><p>Human presence detection behind walls via EM signal analysis for search & rescue.</p><div class="tags">EM Analysis / Sensing</div></div>
+<div hidden><h3>Smart Shoes</h3><p>Obstacle-detecting footwear with haptic feedback for visually impaired navigation.</p><div class="tags">Embedded / Assistive Tech</div></div>
+<div hidden><h3>Vanish Watcher</h3><p>Analog monitoring circuit that triggers alerts when objects are removed from location.</p><div class="tags">Analog / Presence Detection</div></div>
+<div hidden><h3>Overload Protection</h3><p>Circuit protecting devices from excessive current with automatic threshold triggering.</p><div class="tags">Power Electronics / Current Monitor</div></div>
+<div hidden><h3>Analog TX & RX</h3><p>Functional transmit-receive pair demonstrating modulation and signal propagation.</p><div class="tags">Analog / Modulation / RF</div></div>
+<div hidden><h3>Battery Indicator</h3><p>Voltage monitoring circuit with graduated visual indicators for charge level.</p><div class="tags">Voltage Sensing / Analog Design</div></div></div>
+</div>
+<div class="lab-back" aria-hidden="true"><b>HS</b></div>
+<i class="rim" aria-hidden="true"></i><i class="rim" aria-hidden="true"></i>
+</div>
+</div>
+<div class="choices"><button aria-pressed="true"><b>01</b>LoRa Disaster Network</button>
+<button aria-pressed="false"><b>02</b>Magnetic Leakage Detector</button>
+<button aria-pressed="false"><b>03</b>Through-Wall Detection</button>
+<button aria-pressed="false"><b>04</b>Smart Shoes</button>
+<button aria-pressed="false"><b>05</b>Vanish Watcher</button>
+<button aria-pressed="false"><b>06</b>Overload Protection</button>
+<button aria-pressed="false"><b>07</b>Analog TX & RX</button>
+<button aria-pressed="false"><b>08</b>Battery Indicator</button></div>
+</div>
+</section>
+<section id="engineer"><small>05 / Profile</small><h2>Behind the builds</h2>
+<div class="grid"><div class="portrait"><span>Hari Sakthivel</span><img loading="lazy" src="assets/images/engineer-portrait.jpeg" alt="Hari wearing his MITians hoodie"></div>
+<div><p>I’m Hari Sakthivel, a third-year Electronics and Communication Engineering student at Madras Institute of Technology, Anna University. I build sensor networks, work with satellite imagery and write software for disaster response.</p>
+<p>Chennai, Tamil Nadu · English &amp; Tamil</p>
 
-    <canvas id="particleCanvas"></canvas>
+<div class="stats"><div><b>9.51</b>CGPA · Sem 3</div><div><b>12</b>Projects</div><div><b>10+</b>Hackathons</div></div>
+</div></div>
+</section>
+<section id="arsenal" class="stage">
+<small>06 / Skills</small><h2>Neural circuit universe</h2>
+<div class="showcase">
+<figure class="schematic" aria-hidden="true"></figure>
+<div class="choices"><button aria-pressed="true"><b>01</b>Programming</button>
+<button aria-pressed="false"><b>02</b>AI & Data Science</button>
+<button aria-pressed="false"><b>03</b>Remote Sensing</button>
+<button aria-pressed="false"><b>04</b>Embedded & IoT</button>
+<button aria-pressed="false"><b>05</b>Disaster Technology</button>
+<button aria-pressed="false"><b>06</b>Tools & Software</button>
+<button aria-pressed="false"><b>07</b>Analog Electronics</button></div>
+<div class="readout"><div><h3>Programming</h3><span>Python</span><span>C</span><span>C++</span><span>JavaScript</span></div>
+<div hidden><h3>AI & Data Science</h3><span>NumPy</span><span>Pandas</span><span>Matplotlib</span><span>OpenCV</span><span>NLP</span></div>
+<div hidden><h3>Remote Sensing</h3><span>QGIS</span><span>Sentinel</span><span>NDWI</span><span>DEM</span></div>
+<div hidden><h3>Embedded & IoT</h3><span>Arduino</span><span>LoRa</span><span>Sensors</span><span>GPS</span><span>PCB</span></div>
+<div hidden><h3>Disaster Technology</h3><span>Emergency Comms</span><span>Sensor Networks</span><span>LoRa</span><span>GPS</span></div>
+<div hidden><h3>Tools & Software</h3><span>LTSpice</span><span>KiCad</span><span>MATLAB</span><span>SolidWorks</span><span>VS Code</span><span>GitHub</span></div>
+<div hidden><h3>Analog Electronics</h3><span>Circuit Design</span><span>Sensor Interfacing</span><span>LTSpice</span><span>Signal Conditioning</span></div></div>
+</div>
+</section>
+<section id="education"><small>07 / Academic record</small><div class="campus" aria-hidden="true"></div><h2>Education</h2>
+<div class="edu-entry"><div class="edu-year">2021 - 2022</div><h3>SSLC</h3><div class="edu-school">Nirmala Matriculation School - Tiruppur</div><div class="edu-score">Percentage: 91.4%</div></div>
+<div class="edu-entry"><div class="edu-year">2023 — 2024</div><h3>Higher Secondary Education</h3><div class="edu-school">Thirumurugan Matric. Hr Sec School — Tiruppur</div><div class="edu-score">Percentage: 98%</div></div>
+<div class="edu-entry"><div class="edu-year">2024 — Present</div><h3>B.E. Electronics and Communication Engineering</h3><div class="edu-school">Madras Institute of Technology, Anna University — Chennai</div><div class="edu-score">CGPA 9.51 / 10 (till 3rd Semester)</div></div>
+</section>
+<section id="beyond" class="stage">
+<small>08 / Community</small><h2>Beyond engineering</h2>
+<div class="showcase">
+<figure class="story" aria-hidden="true"></figure>
+<div class="choices"><button aria-pressed="true"><b>01</b>Class Representative</button>
+<button aria-pressed="false"><b>02</b>Assistant Head of Design</button>
+<button aria-pressed="false"><b>03</b>Hostel Committee</button>
+<button aria-pressed="false"><b>04</b>Best NSS Volunteer</button>
+<button aria-pressed="false"><b>05</b>Community Builder</button></div>
+<div class="readout"><div><h3>Class Representative</h3><p>Elected CR at MIT, bridging faculty and students.</p></div>
+<div hidden><h3>Assistant Head of Design</h3><p>Assistant Head of Design Team, TED Club — leading creative vision and event design at MIT.</p></div>
+<div hidden><h3>Hostel Committee</h3><p>Serving on MIT hostel committee, managing residential life.</p></div>
+<div hidden><h3>Best NSS Volunteer</h3><p>Awarded for consistent community service contributions.</p></div>
+<div hidden><h3>Community Builder</h3><p>Organizing technical events and supporting peers at MIT.</p><p>Engineering is what I study. Creating an impact is what drives me.</p></div></div>
+</div>
+</section>
 
-    <div class="main-container" id="mainContainer">
-        <!-- HERO -->
-        <section class="hero-section" id="hero">
-            <div class="hero-backdrop">
-                <canvas id="heroCanvas"></canvas>
-                <div class="hero-vignette"></div>
-                <div class="hero-god-rays"></div>
-                <div class="hero-light-streaks"></div>
-            </div>
-            <div class="hero-composition">
-                <div class="hero-image-wrapper" data-parallax="0.04">
-                    <div class="hero-image-container">
-                        <img src="assets/images/hero-portrait.jpeg" alt="Hari Sakthivel" class="hero-main-image" fetchpriority="high" onerror="this.style.display='none';this.parentElement.querySelector('.hero-image-fallback').style.display='flex';">
-                        <div class="hero-image-fallback" style="display:none;"><div class="fallback-monogram">HS</div></div>
-                        <div class="hero-image-overlay"></div>
-                        <div class="hero-image-border"></div>
-                        <div class="hero-scan-ring"></div>
-                    </div>
-                    <div class="hero-portrait-glow"></div>
-                    <div class="hero-data-stream">
-                        <span>MIT · ECE</span><span>BUILDER</span>
-                    </div>
-                </div>
-                <div class="hero-text-block" data-parallax="-0.02">
-                    <div class="hero-badge"><span class="badge-pulse"></span>ELECTRONICS ENGINEER</div>
-                    <h1 class="hero-name">
-                        <span class="name-first">HARI</span>
-                        <span class="name-last">SAKTHIVEL</span>
-                    </h1>
-                    <div class="hero-tagline">
-                        <span class="tagline-item reveal-stagger">Builder</span>
-                        <span class="tagline-separator">◆</span>
-                        <span class="tagline-item reveal-stagger">Problem Solver</span>
-                        <span class="tagline-separator">◆</span>
-                        <span class="tagline-item reveal-stagger">Innovator</span>
-                    </div>
-                    <div class="hero-institution">Madras Institute of Technology, Anna University</div>
-                    <div class="hero-cta-row">
-                        <button class="hero-cta" data-target="engineer">Enter The Odyssey</button>
-                        <div class="hero-scroll-hint">
-                            <span>Scroll</span>
-                            <div class="scroll-mouse"><div class="scroll-wheel"></div></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="hero-floor-glow"></div>
-        </section>
-
-        <!-- ENGINEER -->
-        <section class="game-section engineer-cinema" id="engineer">
-            <div class="engineer-backdrop"></div>
-            <div class="engineer-blueprint-grid"></div>
-            <div class="section-header cinematic-reveal">
-                <div class="section-symbol">◆</div>
-                <h2 class="section-title">THE <span class="gold">ENGINEER</span></h2>
-                <div class="section-line"></div>
-            </div>
-            <div class="identity-layout">
-                <div class="identity-portrait cinematic-reveal">
-                    <div class="identity-dossier-frame">
-                        <div class="dossier-tag">PERSONNEL FILE · MIT ECE</div>
-                        <div class="identity-image-frame">
-                            <img src="assets/images/engineer-portrait.jpeg" alt="Hari S Portrait" class="identity-image" loading="lazy" onerror="this.style.display='none';this.parentElement.querySelector('.identity-fallback').style.display='flex';">
-                            <div class="identity-fallback" style="display:none;"><span>HS</span></div>
-                            <div class="identity-frame-accent"></div>
-                        </div>
-                        <div class="dossier-status"><span class="status-dot"></span> ACTIVE · BUILDING</div>
-                    </div>
-                    <div class="identity-stats-overlay">
-                        <div class="stat" data-count="9.51"><div class="stat-number">0</div><div class="stat-unit">CGPA / 10</div></div>
-                        <div class="stat-divider"></div>
-                        <div class="stat" data-count="12"><div class="stat-number">0</div><div class="stat-unit">Projects</div></div>
-                        <div class="stat-divider"></div>
-                        <div class="stat" data-count="10"><div class="stat-number">0</div><div class="stat-unit">Hackathons</div></div>
-                    </div>
-                </div>
-                <div class="identity-info cinematic-reveal">
-                    <p class="identity-bio">I am <span class="gold">Hari Sakthivel</span>, a Pre-Final year Electronics Engineering student at <span class="gold">Madras Institute of Technology, Anna University</span>. I build practical engineering solutions that combine hardware and software to address real-world challenges.</p>
-                    <div class="identity-details-grid">
-                        <div class="detail-item"><div class="detail-label">Location</div><div class="detail-value">Chennai, Tamil Nadu, India</div></div>
-                        <div class="detail-item"><div class="detail-label">Languages</div><div class="detail-value">English, Tamil</div></div>
-                        <div class="detail-item"><div class="detail-label">Focus Areas</div><div class="detail-value">AI · Embedded & IoT · Remote Sensing · Disaster Tech</div></div>
-                        <div class="detail-item"><div class="detail-label">Programming</div><div class="detail-value">Python · C · C++ · JavaScript</div></div>
-                        <div class="detail-item"><div class="detail-label">University</div><div class="detail-value">MIT, Anna University</div></div>
-                        <div class="detail-item"><div class="detail-label">Current Year</div><div class="detail-value">3rd Year · ECE</div></div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ARSENAL - Auto cinematic reveal -->
-        <section class="game-section" id="arsenal">
-            <div class="section-header cinematic-reveal">
-                <div class="section-symbol">⚔</div>
-                <h2 class="section-title">THE <span class="gold">ARSENAL</span></h2>
-                <div class="section-line"></div>
-            </div>
-            <div class="arsenal-cinematic-hint">WEAPONS CACHE — AUTO-DEPLOYING ON SCROLL</div>
-            <div class="arsenal-treasury" id="arsenalTreasury">
-                <div class="arsenal-chest" data-index="0" data-delay="0">
-                    <div class="chest-beam"></div><div class="chest-open-glow"></div>
-                    <div class="arsenal-chest-inner">
-                        <div class="chest-front"><div class="chest-sparkle"></div><div class="chest-sparkle"></div><div class="chest-sparkle"></div><div class="chest-lock"></div><div class="chest-number">I</div><div class="chest-label">Deploying</div></div>
-                        <div class="chest-back"><div class="arsenal-icon">⌨</div><h3>Programming</h3><div class="arsenal-items"><span>Python</span><span>C</span><span>C++</span><span>JavaScript</span></div></div>
-                    </div>
-                </div>
-                <div class="arsenal-chest" data-index="1" data-delay="120">
-                    <div class="chest-beam"></div><div class="chest-open-glow"></div>
-                    <div class="arsenal-chest-inner">
-                        <div class="chest-front"><div class="chest-sparkle"></div><div class="chest-sparkle"></div><div class="chest-sparkle"></div><div class="chest-lock"></div><div class="chest-number">II</div><div class="chest-label">Deploying</div></div>
-                        <div class="chest-back"><div class="arsenal-icon">🧠</div><h3>AI & Data Science</h3><div class="arsenal-items"><span>NumPy</span><span>Pandas</span><span>Matplotlib</span><span>OpenCV</span><span>NLP</span></div></div>
-                    </div>
-                </div>
-                <div class="arsenal-chest" data-index="2" data-delay="240">
-                    <div class="chest-beam"></div><div class="chest-open-glow"></div>
-                    <div class="arsenal-chest-inner">
-                        <div class="chest-front"><div class="chest-sparkle"></div><div class="chest-sparkle"></div><div class="chest-sparkle"></div><div class="chest-lock"></div><div class="chest-number">III</div><div class="chest-label">Deploying</div></div>
-                        <div class="chest-back"><div class="arsenal-icon">🛰</div><h3>Remote Sensing</h3><div class="arsenal-items"><span>QGIS</span><span>Sentinel</span><span>NDWI</span><span>DEM</span></div></div>
-                    </div>
-                </div>
-                <div class="arsenal-chest" data-index="3" data-delay="360">
-                    <div class="chest-beam"></div><div class="chest-open-glow"></div>
-                    <div class="arsenal-chest-inner">
-                        <div class="chest-front"><div class="chest-sparkle"></div><div class="chest-sparkle"></div><div class="chest-sparkle"></div><div class="chest-lock"></div><div class="chest-number">IV</div><div class="chest-label">Deploying</div></div>
-                        <div class="chest-back"><div class="arsenal-icon">⚡</div><h3>Embedded & IoT</h3><div class="arsenal-items"><span>Arduino</span><span>LoRa</span><span>Sensors</span><span>GPS</span><span>PCB</span></div></div>
-                    </div>
-                </div>
-                <div class="arsenal-chest" data-index="4" data-delay="480">
-                    <div class="chest-beam"></div><div class="chest-open-glow"></div>
-                    <div class="arsenal-chest-inner">
-                        <div class="chest-front"><div class="chest-sparkle"></div><div class="chest-sparkle"></div><div class="chest-sparkle"></div><div class="chest-lock"></div><div class="chest-number">V</div><div class="chest-label">Deploying</div></div>
-                        <div class="chest-back"><div class="arsenal-icon">📡</div><h3>Disaster Technology</h3><div class="arsenal-items"><span>Emergency Comms</span><span>Sensor Networks</span><span>LoRa</span><span>GPS</span></div></div>
-                    </div>
-                </div>
-                <div class="arsenal-chest" data-index="5" data-delay="600">
-                    <div class="chest-beam"></div><div class="chest-open-glow"></div>
-                    <div class="arsenal-chest-inner">
-                        <div class="chest-front"><div class="chest-sparkle"></div><div class="chest-sparkle"></div><div class="chest-sparkle"></div><div class="chest-lock"></div><div class="chest-number">VI</div><div class="chest-label">Deploying</div></div>
-                        <div class="chest-back"><div class="arsenal-icon">🔧</div><h3>Tools & Software</h3><div class="arsenal-items"><span>LTSpice</span><span>KiCad</span><span>MATLAB</span><span>SolidWorks</span><span>VS Code</span><span>GitHub</span></div></div>
-                    </div>
-                </div>
-                <div class="arsenal-chest" data-index="6" data-delay="720">
-                    <div class="chest-beam"></div><div class="chest-open-glow"></div>
-                    <div class="arsenal-chest-inner">
-                        <div class="chest-front"><div class="chest-sparkle"></div><div class="chest-sparkle"></div><div class="chest-sparkle"></div><div class="chest-lock"></div><div class="chest-number">VII</div><div class="chest-label">Deploying</div></div>
-                        <div class="chest-back"><div class="arsenal-icon">🔬</div><h3>Analog Electronics</h3><div class="arsenal-items"><span>Circuit Design</span><span>Sensor Interfacing</span><span>LTSpice</span><span>Signal Conditioning</span></div></div>
-                    </div>
-                </div>
-            </div>
-            <div class="arsenal-progress">Arsenal Deployed: <span id="arsenalCount">0</span> / 7</div>
-            <div style="text-align:center;"><div class="arsenal-all-unlocked" id="arsenalAllUnlocked">⚔ ARSENAL COMPLETE — POWER UNLEASHED ⚔</div></div>
-        </section>
-
-        <!-- WORK - Cinematic cards -->
-        <section class="game-section" id="work">
-            <div class="section-header cinematic-reveal">
-                <div class="section-symbol">◈</div>
-                <h2 class="section-title">THE <span class="gold">WORK</span></h2>
-                <div class="section-line"></div>
-            </div>
-            <div class="work-cinema-track" id="workShowcase">
-                <article class="work-cinema-card" data-index="0">
-                    <div class="work-cinema-bg"></div>
-                    <div class="work-cinema-content">
-                        <div class="work-cinema-visual"><span class="work-emoji">📄</span><div class="work-cinema-ring"></div></div>
-                        <div class="work-cinema-text">
-                            <div class="work-number">PROJECT 01</div>
-                            <h3 class="work-title">DOC_GUARD</h3>
-                            <p class="work-desc">A document automation system designed to rewrite engineering documents by interpreting specification files and visual inputs using a CV-NLP pipeline combined with a rule-engine.</p>
-                            <p class="work-desc-secondary">Reduces manual effort in document-heavy workflows with audit-traceable, consistent outputs.</p>
-                            <div class="work-tech"><span>Python</span><span>Computer Vision</span><span>NLP</span><span>Rule Engine</span></div>
-                        </div>
-                    </div>
-                </article>
-                <article class="work-cinema-card" data-index="1">
-                    <div class="work-cinema-bg"></div>
-                    <div class="work-cinema-content reverse">
-                        <div class="work-cinema-visual"><span class="work-emoji">🛰️</span><div class="work-cinema-ring"></div></div>
-                        <div class="work-cinema-text">
-                            <div class="work-number">PROJECT 02</div>
-                            <h3 class="work-title">NEERAV</h3>
-                            <p class="work-desc">A water-resource monitoring system designed to estimate water spread and storage volume using satellite imagery and elevation data.</p>
-                            <p class="work-desc-secondary">Combines optical, radar and terrain datasets to generate district-wise analytics for sustainable water management.</p>
-                            <div class="work-tech"><span>Python</span><span>Sentinel Data</span><span>NDWI</span><span>DEM</span><span>QGIS</span></div>
-                        </div>
-                    </div>
-                </article>
-                <article class="work-cinema-card" data-index="2">
-                    <div class="work-cinema-bg"></div>
-                    <div class="work-cinema-content">
-                        <div class="work-cinema-visual"><span class="work-emoji">🌾</span><div class="work-cinema-ring"></div></div>
-                        <div class="work-cinema-text">
-                            <div class="work-number">PROJECT 03</div>
-                            <h3 class="work-title">UZHAV</h3>
-                            <p class="work-desc">A decision-support platform developed for farmers to reduce losses from floods and extreme weather events.</p>
-                            <p class="work-desc-secondary">Integrates weather forecasts, dam-release data, land records and satellite validation for actionable risk guidance.</p>
-                            <div class="work-tech"><span>Python</span><span>Weather API</span><span>Satellite</span><span>GIS</span></div>
-                        </div>
-                    </div>
-                </article>
-                <article class="work-cinema-card" data-index="3">
-                    <div class="work-cinema-bg"></div>
-                    <div class="work-cinema-content reverse">
-                        <div class="work-cinema-visual"><span class="work-emoji">⚕️</span><div class="work-cinema-ring"></div></div>
-                        <div class="work-cinema-text">
-                            <div class="work-number">PROJECT 04</div>
-                            <h3 class="work-title">CUREVOX</h3>
-                            <p class="work-desc">A tele-health platform developed to connect patients with doctors remotely with real-time symptom tracking and video consultation.</p>
-                            <p class="work-desc-secondary">Built to improve healthcare access for rural and underserved communities lacking convenient medical facilities.</p>
-                            <div class="work-tech"><span>Python</span><span>AI/ML</span><span>Video API</span><span>Health Analytics</span></div>
-                        </div>
-                    </div>
-                </article>
-            </div>
-        </section>
-
-        <!-- LAB - Auto mission briefing -->
-        <section class="game-section" id="lab">
-            <div class="section-header cinematic-reveal">
-                <div class="section-symbol">⚙</div>
-                <h2 class="section-title">ENGINEERING <span class="gold">LAB</span></h2>
-                <div class="section-line"></div>
-            </div>
-            <div class="lab-cinematic-hint">PROTOTYPE BRIEFING — AUTO-SEQUENCE ACTIVE</div>
-            <div class="lab-showcase" id="labShowcase">
-                <div class="lab-hud-frame">
-                    <div class="lab-hud-header">
-                        <span class="lab-hud-label">MISSION BRIEFING</span>
-                        <span class="lab-hud-counter">PROTOTYPE <span id="labCurrentNum">05</span> / 12</span>
-                    </div>
-                    <div class="lab-display-screen" id="labDisplay">
-                        <div class="lab-scan-sweep"></div>
-                        <div class="lab-display-content">
-                            <div class="lab-display-number" id="labDisplayNumber">05</div>
-                            <h3 class="lab-display-title" id="labDisplayTitle"></h3>
-                            <p class="lab-display-desc" id="labDisplayDesc"></p>
-                            <div class="lab-display-tags" id="labDisplayTags"></div>
-                        </div>
-                    </div>
-                    <div class="lab-progress-track">
-                        <div class="lab-progress-fill" id="labProgressFill"></div>
-                    </div>
-                </div>
-                <div class="lab-rail" id="labRail"></div>
-            </div>
-            <div class="lab-progress">Prototypes Scanned: <span id="labCount">0</span> / 8</div>
-            <div style="text-align:center;"><div class="lab-all-unlocked" id="labAllUnlocked">⚙ ALL PROTOTYPES ONLINE — LAB COMPLETE ⚙</div></div>
-        </section>
-
-        <!-- JOURNEY - Futuristic 3010 -->
-        <section class="game-section" id="journey">
-            <div class="section-header cinematic-reveal">
-                <div class="section-symbol">★</div>
-                <h2 class="section-title">THE <span class="gold">JOURNEY</span></h2>
-                <div class="section-line"></div>
-            </div>
-            <div class="journey-road-container" id="journeyFuture">
-                <svg class="journey-road-svg" id="journeyRoadSvg" preserveAspectRatio="none">
-                    <defs>
-                        <filter id="roadGlow"><feGaussianBlur stdDeviation="2" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-                        <linearGradient id="roadBedGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-                            <stop offset="0%" stop-color="#2a2826"/>
-                            <stop offset="100%" stop-color="#1a1816"/>
-                        </linearGradient>
-                    </defs>
-                    <path id="journeyRoadBed" class="road-bed" fill="none"/>
-                    <path id="journeyRoadDash" class="road-dash" fill="none"/>
-                    <path id="journeyRoadGlowLine" class="road-glow-line" fill="none"/>
-                    <path id="journeyRoadDraw" class="road-draw-line" fill="none" filter="url(#roadGlow)"/>
-                    <g id="journeyCar" class="journey-car" opacity="0">
-                        <g class="car-sprite">
-                            <ellipse cx="0" cy="0" rx="20" ry="11" class="car-shadow"/>
-                            <rect x="-14" y="-11" width="28" height="22" rx="7" class="car-body"/>
-                            <path d="M 0 -12 C 11 -11 18 -5 19 0 C 18 5 11 11 0 12 C -12 10 -17 5 -18 0 C -17 -5 -12 -10 0 -12 Z" class="car-shell"/>
-                            <rect x="-7" y="-6" width="14" height="12" rx="3" class="car-cabin"/>
-                            <path d="M 7 -5 L 15 -3 L 16 3 L 7 5 Z" class="car-windshield"/>
-                            <path d="M -4 -8 L 7 -8 L 7 8 L -4 8 Z" class="car-door"/>
-                            <circle cx="18" cy="-4" r="1.6" class="car-headlight"/>
-                            <circle cx="18" cy="4" r="1.6" class="car-headlight"/>
-                            <rect x="-11" y="-13.5" width="7" height="3" rx="1.5" class="car-wheel car-wheel-back"/>
-                            <rect x="7" y="-13.5" width="7" height="3" rx="1.5" class="car-wheel car-wheel-front"/>
-                            <rect x="-11" y="10.5" width="7" height="3" rx="1.5" class="car-wheel car-wheel-back"/>
-                            <rect x="7" y="10.5" width="7" height="3" rx="1.5" class="car-wheel car-wheel-front"/>
-                        </g>
-                    </g>
-                    <g id="journeyHero" class="journey-hero" opacity="0">
-                        <circle cx="0" cy="-10" r="5" class="hero-head"/>
-                        <rect x="-4" y="-5" width="8" height="13" rx="2" class="hero-body"/>
-                        <path d="M -4 -1 L -10 4" class="hero-arm hero-arm-left"/>
-                        <path d="M 4 -1 L 9 5" class="hero-arm hero-arm-right"/>
-                        <path d="M -2 8 L -6 17" class="hero-leg hero-leg-left"/>
-                        <path d="M 2 8 L 6 17" class="hero-leg hero-leg-right"/>
-                    </g>
-                </svg>
-                <div class="journey-milestones" id="journeyTimeline"></div>
-                <div class="journey-finale" id="journeyFinale">
-                    <div class="finale-stadium" aria-hidden="true">
-                        <span class="stadium-light light-a"></span>
-                        <span class="stadium-light light-b"></span>
-                        <span class="stadium-light light-c"></span>
-                    </div>
-                    <div class="finale-fireworks" id="finaleFireworks" aria-hidden="true"></div>
-                    <div class="finale-trophy-pedestal" id="finaleTrophy">
-                        <div class="trophy-glow"></div>
-                        <div class="trophy-icon">🏆</div>
-                    </div>
-                    <div class="finale-confetti" id="finaleConfetti" aria-hidden="true"></div>
-                    <h2 class="odyssey-continues" id="odysseyContinues">The Odyssey Continues</h2>
-                    <p class="odyssey-sub">MORE HACKATHONS · MORE IMPACT · MORE GLORY</p>
-                </div>
-            </div>
-        </section>
-
-        <!-- BEYOND -->
-        <section class="game-section" id="beyond">
-            <div class="section-header cinematic-reveal">
-                <div class="section-symbol">🛡</div>
-                <h2 class="section-title">BEYOND <span class="gold">ENGINEERING</span></h2>
-                <div class="section-line"></div>
-            </div>
-            <div class="beyond-grid" id="beyondGrid">
-                <div class="beyond-card"><div class="card-particle" style="--px:25px;--py:-35px;"></div><div class="card-particle" style="--px:-20px;--py:-25px;"></div><div class="beyond-icon">🎓</div><h3>Class Representative</h3><p>Elected CR at MIT, bridging faculty and students.</p></div>
-                <div class="beyond-card"><div class="card-particle" style="--px:30px;--py:-30px;"></div><div class="card-particle" style="--px:-15px;--py:-20px;"></div><div class="beyond-icon">🎨</div><h3>Assistant Head of Design</h3><p>Assistant Head of Design Team, TED Club — leading creative vision and event design at MIT.</p></div>
-                <div class="beyond-card"><div class="card-particle" style="--px:20px;--py:-40px;"></div><div class="card-particle" style="--px:-25px;--py:-15px;"></div><div class="beyond-icon">🏠</div><h3>Hostel Committee</h3><p>Serving on MIT hostel committee, managing residential life.</p></div>
-                <div class="beyond-card"><div class="card-particle" style="--px:28px;--py:-28px;"></div><div class="card-particle" style="--px:-18px;--py:-32px;"></div><div class="beyond-icon">🌱</div><h3>Best NSS Volunteer</h3><p>Awarded for consistent community service contributions.</p></div>
-                <div class="beyond-card"><div class="card-particle" style="--px:22px;--py:-32px;"></div><div class="card-particle" style="--px:-22px;--py:-18px;"></div><div class="beyond-icon">⭐</div><h3>Community Builder</h3><p>Organizing technical events and supporting peers at MIT.</p></div>
-            </div>
-        </section>
-
-        <!-- EDUCATION -->
-        <section class="game-section" id="education">
-            <div class="section-header cinematic-reveal">
-                <div class="section-symbol">📜</div>
-                <h2 class="section-title"><span class="gold">EDUCATION</span></h2>
-                <div class="section-line"></div>
-            </div>
-            <div class="education-display" id="educationDisplay">
-                <div class="edu-entry"><div class="edu-year">2024 — Present</div><h3>B.E. Electronics and Communication Engineering</h3><div class="edu-school">Madras Institute of Technology, Anna University — Chennai</div><div class="edu-score">CGPA 9.51 / 10 (till 3rd Semester)</div></div>
-                <div class="edu-entry"><div class="edu-year">2023 — 2024</div><h3>Higher Secondary Education</h3><div class="edu-school">Thirumurugan Matric. Hr Sec School — Tiruppur</div><div class="edu-score">Percentage: 98%</div></div>
-                <div class="edu-entry"><div class="edu-year">2021 - 2022</div><h3>SSLC</h3><div class="edu-school">Nirmala Matriclation School - Tiruppur</div><div class="edu-score">Percentage: 91.4%</div></div>
-            </div>
-        </section>
-
-        <!-- CONTINUOUS LEARNING - Orbital knowledge stream -->
-        <section class="game-section" id="learning">
-            <div class="section-header cinematic-reveal">
-                <div class="section-symbol">📖</div>
-                <h2 class="section-title">CONTINUOUS <span class="gold">LEARNING</span></h2>
-                <div class="section-line"></div>
-            </div>
-            <div class="learning-layout">
-                <div class="learning-orbit-stage" id="learningStage">
-                    <div class="learning-orbit-core">
-                        <span class="core-icon">📚</span>
-                        <span class="core-label">KNOWLEDGE CORE</span>
-                    </div>
-                    <div class="learning-orbit-ring ring-a"></div>
-                    <div class="learning-orbit-ring ring-b"></div>
-                    <div class="learning-satellites" id="learningSatellites"></div>
-                </div>
-                <div class="learning-detail" id="learningDetail">
-                    <div class="learning-detail-header">ACTIVE STREAM</div>
-                    <h3 id="learningTitle">Select a satellite</h3>
-                    <p id="learningDesc">Knowledge streams orbit the core — auto-cycles on scroll.</p>
-                    <div class="learning-detail-indicator" id="learningIndicator"></div>
-                </div>
-            </div>
-        </section>
-
-        <!-- EPILOGUE -->
-        <section class="game-section epilogue" id="epilogue">
-            <div class="epilogue-content">
-                <div class="epilogue-symbol">◈</div>
-                <h2 class="epilogue-title">LET'S BUILD<br>SOMETHING<br><span class="gold">THAT MATTERS.</span></h2>
-                <p class="epilogue-text">Open to collaborations, hackathons, internships,<br>and any interesting engineering challenge.</p>
-                <div class="epilogue-links">
-                    <a href="mailto:harisakthivel2128@gmail.com" class="epi-link"><span>✉</span> Email</a>
-                    <a href="tel:+918012622259" class="epi-link"><span>📞</span> +91 80126 22259</a>
-                    <a href="https://linkedin.com/in/hari-sakthivel-2532a1384" target="_blank" class="epi-link"><span>🔗</span> LinkedIn</a>
-                    <a href="https://github.com/hari2128-cell" target="_blank" class="epi-link"><span>⌨</span> GitHub</a>
-                </div>
-                <div class="epilogue-credit">Hari Sakthivel · MIT, Anna University · 2026</div>
-            </div>
-        </section>
-    </div>
-
-    <div class="game-hud" id="gameHud">
-        <div class="hud-level"><span class="hud-label">CHAPTER</span><span class="hud-value" id="hudChapter">HERO</span></div>
-        <div class="hud-dots">
-            <div class="hud-dot active" data-target="hero"></div>
-            <div class="hud-dot" data-target="engineer"></div>
-            <div class="hud-dot" data-target="arsenal"></div>
-            <div class="hud-dot" data-target="work"></div>
-            <div class="hud-dot" data-target="lab"></div>
-            <div class="hud-dot" data-target="journey"></div>
-            <div class="hud-dot" data-target="beyond"></div>
-            <div class="hud-dot" data-target="education"></div>
-            <div class="hud-dot" data-target="learning"></div>
-            <div class="hud-dot" data-target="epilogue"></div>
-        </div>
-    </div>
-
-    <script src="app.js"></script>
+</main>
+<footer id="epilogue"><div class="midnight" aria-hidden="true"><canvas width="1000" height="560"></canvas></div><small>09 / Contact</small><h2>Let’s build<br>something<br><em>that matters.</em></h2>
+<p>Open to internships, hackathons and engineering collaborations.</p>
+<div class="actions"><a href="mailto:harisakthivel2128@gmail.com" class="epi-link"><svg class="icon" aria-hidden="true"><use href="#ic-mail"/></svg> Email</a>
+<a href="tel:+918012622259" class="epi-link"> +91 80126 22259</a>
+<a href="https://linkedin.com/in/hari-sakthivel-2532a1384" target="_blank" rel="noopener" class="epi-link"> LinkedIn</a>
+<a href="https://github.com/hari2128-cell" target="_blank" rel="noopener" class="epi-link"> GitHub</a></div>
+<a href="#hero">Back to top <svg class="icon" aria-hidden="true"><use href="#ic-arrow-up"/></svg></a>
+<small class="credit">Hari Sakthivel · MIT, Anna University · 2026</small></footer>
 </body>
 </html>
