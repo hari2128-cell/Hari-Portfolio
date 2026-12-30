@@ -145,6 +145,22 @@ function unlockSound(event){
 }
 document.addEventListener('click',unlockSound,true);
 document.addEventListener('keydown',unlockSound,true);
+// Wheel and scroll can describe the same gesture. Try once, then give
+// touchend its own chance on browsers that require a completed swipe.
+let triedScroll=false;
+function playOnScroll(event){
+    if(!event.isTrusted || !waiting || paused || document.hidden)return;
+    if(event.type==='wheel' && (event.ctrlKey || !event.deltaY))return;
+    if(triedScroll)return;
+    triedScroll=true;
+    setSound(true);
+}
+for(const type of ['wheel','scroll','touchmove']){
+    document.addEventListener(type,playOnScroll,{passive:true});
+}
+document.addEventListener('touchend',event=>{
+    if(waiting && !event.touches.length)unlockSound(event);
+},{passive:true,capture:true});
 let muted=false;
 try{muted=localStorage.getItem('portfolio-muted')==='true';}catch{}
 setSound(!muted);
