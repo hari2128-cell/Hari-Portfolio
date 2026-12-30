@@ -68,9 +68,21 @@ motion.addEventListener('change',syncNight);
 document.addEventListener('visibilitychange',syncNight);
 syncNight();
 
-// User-initiated engine noise and short interface cues, no audio on page load.
+// Keep the soundtrack off the initial loading path.
 const sound=$('#audio');
+const music=new Audio();
+music.preload='none';
+music.loop=true;
+music.volume=.48;
+music.src='assets/signal-run.mp3';
 let audio, motor, volume, soundOn=false, audioFrame;
+function setSound(on){
+    soundOn=on;
+    sound.title=on?'Mute music and effects':'Enable music and effects';
+    sound.setAttribute('aria-label',sound.title);
+    sound.setAttribute('aria-pressed',on);
+    mix();
+}
 function cue(hz){
     if(!soundOn || paused || document.hidden)return;
     const tone=audio.createOscillator(),env=audio.createGain(),at=audio.currentTime;
@@ -86,11 +98,14 @@ function mix(){
     clearInterval(audioFrame);
     if(!audio)return;
     const live=soundOn && !paused && !document.hidden;
-    if(!live){audio.suspend();return;}
+    if(!live){music.pause();audio.suspend();return;}
     audio.resume();
+    if(music.paused)music.play().catch(error=>{
+        if(error.name!=='AbortError' && soundOn)setSound(false);
+    });
     function engine(){
         const power=running && onScreen?driveSpeed:0;
-        volume.gain.setTargetAtTime(power*.045,audio.currentTime,.09);
+        volume.gain.setTargetAtTime(power*.022,audio.currentTime,.09);
         motor.frequency.setTargetAtTime(47+power*66,audio.currentTime,.07);
     }
     engine();
@@ -107,11 +122,8 @@ sound.onclick=()=>{
         motor.connect(volume).connect(audio.destination);
         motor.start();
     }
-    soundOn=!soundOn;
-    sound.title=soundOn?'Mute sound effects':'Enable sound effects';
-    sound.setAttribute('aria-label',sound.title);
-    sound.setAttribute('aria-pressed',soundOn);
-    mix();
+    if(paused && !soundOn)setPaused(false);
+    setSound(!soundOn);
     cue(440);
 };
 new MutationObserver(mix).observe(document.documentElement,{attributes:true,attributeFilter:['class']});

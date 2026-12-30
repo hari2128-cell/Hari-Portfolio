@@ -69,4 +69,4 @@ all('.project').forEach(project => {
     project.append(copy);
 });
 
-all('.edu-entry').forEach((el,i)=>el.style.setProperty('--score',[91.4,98,95.1][i]+'%'));
+all('.edu-entry').forEach((el,i)=>el.style.setProperty('--score',[91.4,98,94.7][i]+'%'));
