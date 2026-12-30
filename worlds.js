@@ -73,8 +73,8 @@ const sound=$('#audio');
 const music=new Audio();
 music.preload='none';
 music.loop=true;
-music.volume=.48;
-music.src='assets/signal-run.mp3';
+music.volume=.42;
+music.src='assets/signal-run.mp3?v=sunset-circuit';
 let audio, motor, volume, soundOn=false, audioFrame, waiting=false;
 function setSound(on,remember=false){
     soundOn=on;
@@ -93,7 +93,7 @@ function cue(hz){
     tone.frequency.setValueAtTime(hz,at);
     tone.frequency.exponentialRampToValueAtTime(hz*1.75,at+.14);
     env.gain.setValueAtTime(.001,at);
-    env.gain.linearRampToValueAtTime(.046,at+.015);
+    env.gain.linearRampToValueAtTime(.014,at+.015);
     env.gain.exponentialRampToValueAtTime(.001,at+.26);
     tone.connect(env).connect(audio.destination);
     tone.start();tone.stop(at+.28);
@@ -111,7 +111,7 @@ function mix(){
     audio.resume();
     function engine(){
         const power=running && onScreen?driveSpeed:0;
-        volume.gain.setTargetAtTime(power*.022,audio.currentTime,.09);
+        volume.gain.setTargetAtTime(power*.012,audio.currentTime,.09);
         motor.frequency.setTargetAtTime(47+power*66,audio.currentTime,.07);
     }
     engine();
