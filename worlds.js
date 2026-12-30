@@ -68,23 +68,27 @@ motion.addEventListener('change',syncNight);
 document.addEventListener('visibilitychange',syncNight);
 syncNight();
 
-// Keep the soundtrack off the initial loading path.
+// Try audible playback immediately; browsers may require a user gesture.
 const sound=$('#audio');
 const music=new Audio();
 music.preload='none';
 music.loop=true;
 music.volume=.48;
 music.src='assets/signal-run.mp3';
-let audio, motor, volume, soundOn=false, audioFrame;
-function setSound(on){
+let audio, motor, volume, soundOn=false, audioFrame, waiting=false;
+function setSound(on,remember=false){
     soundOn=on;
+    waiting=false;
+    if(remember){
+        try{localStorage.setItem('portfolio-muted',String(!on));}catch{}
+    }
     sound.title=on?'Mute music and effects':'Enable music and effects';
     sound.setAttribute('aria-label',sound.title);
     sound.setAttribute('aria-pressed',on);
     mix();
 }
 function cue(hz){
-    if(!soundOn || paused || document.hidden)return;
+    if(!soundOn || !audio || paused || document.hidden)return;
     const tone=audio.createOscillator(),env=audio.createGain(),at=audio.currentTime;
     tone.frequency.setValueAtTime(hz,at);
     tone.frequency.exponentialRampToValueAtTime(hz*1.75,at+.14);
@@ -96,13 +100,15 @@ function cue(hz){
 }
 function mix(){
     clearInterval(audioFrame);
-    if(!audio)return;
     const live=soundOn && !paused && !document.hidden;
-    if(!live){music.pause();audio.suspend();return;}
-    audio.resume();
+    if(!live){music.pause();audio?.suspend();return;}
     if(music.paused)music.play().catch(error=>{
-        if(error.name!=='AbortError' && soundOn)setSound(false);
+        if(error.name==='AbortError' || !soundOn || !music.paused)return;
+        setSound(false);
+        waiting=error.name==='NotAllowedError';
     });
+    if(!audio)return;
+    audio.resume();
     function engine(){
         const power=running && onScreen?driveSpeed:0;
         volume.gain.setTargetAtTime(power*.022,audio.currentTime,.09);
@@ -111,9 +117,8 @@ function mix(){
     engine();
     audioFrame=setInterval(engine,95);
 }
-sound.hidden=!window.AudioContext;
-sound.onclick=()=>{
-    if(!audio){
+function enableEffects(){
+    if(!audio && window.AudioContext){
         audio=new AudioContext();
         motor=audio.createOscillator();
         motor.type='triangle';
@@ -122,10 +127,27 @@ sound.onclick=()=>{
         motor.connect(volume).connect(audio.destination);
         motor.start();
     }
-    if(paused && !soundOn)setPaused(false);
-    setSound(!soundOn);
+}
+sound.onclick=()=>{
+    if(!soundOn){
+        enableEffects();
+        if(paused)setPaused(false);
+    }
+    setSound(!soundOn,true);
     cue(440);
 };
+function unlockSound(event){
+    if(!event.isTrusted || sound.contains(event.target) || paused || document.hidden)return;
+    if(event.type==='keydown' && (event.repeat || event.ctrlKey || event.altKey || event.metaKey))return;
+    if(!waiting && (!soundOn || audio?.state==='running'))return;
+    enableEffects();
+    setSound(true);
+}
+document.addEventListener('click',unlockSound,true);
+document.addEventListener('keydown',unlockSound,true);
+let muted=false;
+try{muted=localStorage.getItem('portfolio-muted')==='true';}catch{}
+setSound(!muted);
 new MutationObserver(mix).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
 document.addEventListener('visibilitychange',mix);
 new MutationObserver(()=>{if(onScreen)cue(finished?740:310);}).observe(drive,{attributes:true,attributeFilter:['data-stop']});
